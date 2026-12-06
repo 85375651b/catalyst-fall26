@@ -34,6 +34,8 @@ const members = defineCollection({
     website: link().refine(...notPlaceholder('https://your-site.com')).optional(),
     // A link to the participant's Project 2 AI agent.
     agent: link().optional(),
+    // A link to the participant's final project (live site or repo). Teammates can share one.
+    project: link().optional(),
     // Set by leads only. Participants leave it out.
     role: z.enum(['Lead', 'Instructor']).optional(),
   }),
