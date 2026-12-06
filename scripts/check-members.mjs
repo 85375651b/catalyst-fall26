@@ -13,7 +13,7 @@ const GITHUB = /^[A-Za-z0-9-]{1,39}$/;
 const PHOTO_EXTS = ['.jpg', '.jpeg', '.png'];
 const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
 const MIN_PHOTO_SIZE = 400;
-const ALLOWED_FIELDS = ['name', 'bio', 'github', 'website', 'agent', 'role'];
+const ALLOWED_FIELDS = ['name', 'bio', 'github', 'website', 'agent', 'project', 'role'];
 const ROLES = ['Lead', 'Instructor'];
 const IGNORED = new Set(['_template.json', 'README.md', '.gitkeep']);
 // Values from _template.json. A profile still using them wasn't filled in.
@@ -98,7 +98,7 @@ for (const [netid, file] of profiles) {
       githubOwners.set(key, netid);
     }
   }
-  for (const key of ['website', 'agent']) {
+  for (const key of ['website', 'agent', 'project']) {
     if (data[key] === undefined) continue;
     let ok = false;
     try {

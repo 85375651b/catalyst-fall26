@@ -20,6 +20,7 @@ export interface Member {
   github?: string;
   website?: string;
   agent?: string;
+  project?: string;
   role?: 'Lead' | 'Instructor';
   photo?: ImageMetadata;
 }
